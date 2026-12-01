@@ -3,38 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>京都バーチャル旅行</title>
+<title>Walk the World - Kyoto Vol.1</title>
 <style>
 body{background:#102e38;color:white;font-family:sans-serif;text-align:center;padding:20px}
 h1{color:#f4cc75}
 a{display:block;background:#f4cc75;color:#102e38;padding:18px;margin:15px 0;border-radius:12px;text-decoration:none;font-weight:bold}
-button{padding:10px 20px;margin:5px;border:0;border-radius:8px;background:white;color:#102e38}
+input{position:absolute;opacity:0}
+label{display:inline-block;padding:10px 20px;margin:5px;border-radius:8px;background:white;color:#102e38;cursor:pointer}
+.en{display:none}
+#english:checked~main .ja{display:none}
+#english:checked~main .en{display:inline}
+#english:checked~label[for="english"],#japanese:checked~label[for="japanese"]{background:#f4cc75}
 </style>
 </head>
 <body>
-<button onclick="lang('ja')">日本語</button>
-<button onclick="lang('en')">English</button>
-<h1 id="title">京都バーチャル旅行</h1>
+<input type="radio" name="language" id="japanese" checked>
+<input type="radio" name="language" id="english">
+<label for="japanese">日本語</label>
+<label for="english">English</label>
+<main>
+<h1><span class="ja">京都バーチャル旅行</span><span class="en" lang="en">Kyoto Virtual Journey</span></h1>
 <p>Walk the World — Kyoto Vol.1</p>
-<p id="intro">一歩ずつ、憧れの京都へ。</p>
-<a id="p1" href="https://www.youtube.com/results?search_query=Fushimi+Inari+4K+walking">伏見稲荷</a>
-<a id="p2" href="https://www.youtube.com/results?search_query=Arashiyama+Kyoto+4K+walking">嵐山</a>
-<a id="p3" href="https://www.youtube.com/results?search_query=Kiyomizudera+Kyoto+4K">清水寺</a>
-<a id="p4" href="https://www.youtube.com/results?search_query=Kinkakuji+Kyoto+4K">金閣寺</a>
-<a id="p5" href="https://www.youtube.com/results?search_query=Ginkakuji+Kyoto+4K">銀閣寺</a>
-<a id="back" href="./index.html">歩行記録に戻る</a>
-<script>
-const words={
-ja:["京都バーチャル旅行","一歩ずつ、憧れの京都へ。","伏見稲荷","嵐山","清水寺","金閣寺","銀閣寺","歩行記録に戻る"],
-en:["Kyoto Virtual Journey","Discover Kyoto, one step at a time.","Fushimi Inari","Arashiyama","Kiyomizu Temple","Golden Pavilion","Silver Pavilion","Back to Walking Record"]
-};
-function lang(l){
-document.documentElement.lang=l;
-["title","intro","p1","p2","p3","p4","p5","back"].forEach((id,i)=>{
-document.getElementById(id).textContent=words[l][i];
-});
-document.title=words[l][0];
-}
-</script>
+<p><span class="ja">一歩ずつ、憧れの京都へ。</span><span class="en" lang="en">Discover Kyoto, one step at a time.</span></p>
+<a href="https://www.youtube.com/results?search_query=Fushimi+Inari+4K+walking"><span class="ja">伏見稲荷</span><span class="en">Fushimi Inari</span></a>
+<a href="https://www.youtube.com/results?search_query=Arashiyama+Kyoto+4K+walking"><span class="ja">嵐山</span><span class="en">Arashiyama</span></a>
+<a href="https://www.youtube.com/results?search_query=Kiyomizudera+Kyoto+4K"><span class="ja">清水寺</span><span class="en">Kiyomizu Temple</span></a>
+<a href="https://www.youtube.com/results?search_query=Kinkakuji+Kyoto+4K"><span class="ja">金閣寺</span><span class="en">Golden Pavilion</span></a>
+<a href="https://www.youtube.com/results?search_query=Ginkakuji+Kyoto+4K"><span class="ja">銀閣寺</span><span class="en">Silver Pavilion</span></a>
+<a href="./index.html"><span class="ja">歩行記録に戻る</span><span class="en">Back to Walking Record</span></a>
+</main>
 </body>
 </html>
