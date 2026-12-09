@@ -81,9 +81,17 @@ let imported={}, current="kyoto", distances={"kyoto": 0, "kiyomizu": 0, "kinkaku
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved){if(saved.imported && typeof saved.imported==="object") imported=saved.imported;if(Object.prototype.hasOwnProperty.call(places,saved.current))current=saved.current;for(const k of Object.keys(places)){const n=saved.distances?.[k];if(Number.isFinite(n)&&n>=0)distances[k]=n;}}}catch(e){}
 function save(){try{localStorage.setItem(key,JSON.stringify({current,distances,imported}));return true}catch(e){return false}}
 const pages={"kyoto": "伏見稲荷大社", "kiyomizu": "清水寺", "kinkaku": "鹿苑寺", "arashiyama": "嵐山", "gion": "花見小路通"};
+// Optional original AI scenery assets. Only register files after visual review.
+const originalScenery = {};
 let photoRequest=0;
 async function loadPhoto(){const seq=++photoRequest,place=current;const img=$("photo"),credit=$("credit");img.hidden=true;img.removeAttribute("src");credit.textContent="写真を読み込み中…";
-try{const url="https://ja.wikipedia.org/w/api.php?origin=*&action=query&format=json&prop=pageimages%7Cinfo&inprop=url&piprop=thumbnail%7Cname&pithumbsize=900&titles="+encodeURIComponent(pages[place]);const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);let r;try{r=await fetch(url,{signal:controller.signal});}finally{clearTimeout(timer);}if(!r.ok)throw Error();const data=await r.json();const page=Object.values(data.query.pages)[0];if(seq!==photoRequest)return;if(!page.thumbnail||!page.pageimage)throw Error();const link=document.createElement("a");link.href="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(page.pageimage.replaceAll(" ","_"));link.target="_blank";link.rel="noopener noreferrer";link.textContent="写真の出典・作者・ライセンス";img.onload=()=>{if(seq===photoRequest){img.hidden=false;credit.replaceChildren(link)}};img.onerror=()=>{if(seq===photoRequest){img.hidden=true;credit.textContent="写真を表示できません。"}};img.alt=places[place].name;img.src=page.thumbnail.source;
+const original=originalScenery[place];
+if(original){
+ const loaded=await new Promise(resolve=>{const probe=new Image();const timer=setTimeout(()=>resolve(false),8000);probe.onload=()=>{clearTimeout(timer);resolve(true)};probe.onerror=()=>{clearTimeout(timer);resolve(false)};probe.src=original;});
+ if(seq!==photoRequest)return;
+ if(loaded){img.onload=()=>{if(seq===photoRequest){img.hidden=false;credit.textContent="AIによる景観再構成（実写ではありません）";}};img.onerror=()=>{if(seq===photoRequest){img.hidden=true;credit.textContent="独自景観を表示できません。";}};img.alt=places[place].name+"のAI再構成景観";img.src=original;return;}
+}
+try{const url="https://ja.wikipedia.org/w/api.php?origin=*&action=query&format=json&prop=pageimages%7Cinfo&inprop=url&piprop=thumbnail%7Cname&pithumbsize=900&titles="+encodeURIComponent(pages[place]);const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);let r;try{r=await fetch(url,{signal:controller.signal});}finally{clearTimeout(timer);}if(!r.ok)throw Error();const data=await r.json();const page=Object.values(data.query.pages)[0];if(seq!==photoRequest)return;if(!page.thumbnail||!page.pageimage)throw Error();const link=document.createElement("a");link.href="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(page.pageimage.replaceAll(" ","_"));link.target="_blank";link.rel="noopener noreferrer";link.textContent="参考写真（外部提供）：出典・作者・ライセンス";img.onload=()=>{if(seq===photoRequest){img.hidden=false;credit.replaceChildren(link)}};img.onerror=()=>{if(seq===photoRequest){img.hidden=true;credit.textContent="写真を表示できません。"}};img.alt=places[place].name;img.src=page.thumbnail.source;
 }catch(e){if(seq===photoRequest)credit.textContent="写真を取得できません。通信環境をご確認ください。"}}
 
 const $=id=>document.getElementById(id);
