@@ -59,10 +59,18 @@ const places={
 const $=id=>document.getElementById(id);
 let state;
 try{state=JSON.parse(localStorage.getItem("aruiteWorldTravel")||"{}")}catch(e){state={}}
-state.totals=state.totals||{};state.today=state.today||"";
-state.todayKm=state.todayKm||0;state.selected=state.selected||"kyoto";
-function save(){localStorage.setItem("aruiteWorldTravel",JSON.stringify(state))}
+if(!state||typeof state!=="object"||Array.isArray(state))state={};
+const validDistance=v=>Number.isFinite(Number(v))&&Number(v)>=0?Number(v):0;
+const oldTotals=state.totals||{};
+state.totals=Object.fromEntries(Object.keys(places).map(k=>[k,validDistance(oldTotals[k])]));
+state.today=typeof state.today==="string"?state.today:"";
+state.todayKm=validDistance(state.todayKm);
+state.selected=Object.hasOwn(places,state.selected)?state.selected:"kyoto";
+let storageFailed=false;
+function save(){try{localStorage.setItem("aruiteWorldTravel",JSON.stringify(state));storageFailed=false}catch(e){storageFailed=true}}
+function refreshDay(){const d=new Date(),key=[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");if(state.today!==key){state.today=key;state.todayKm=0;save()}}
 function render(){
+ refreshDay();
  const p=places[state.selected],distance=Number(state.totals[state.selected]||0),pct=Math.min(100,Math.round(distance/p.goal*100));
  $("total").textContent=Object.values(state.totals).reduce((a,b)=>a+Number(b||0),0).toFixed(1);
  $("today").textContent=Number(state.todayKm).toFixed(1);$("allDistance").textContent=$("total").textContent;
@@ -72,11 +80,12 @@ function render(){
  $("arrivals").textContent=Object.keys(state.totals).filter(k=>Number(state.totals[k]||0)>=places[k].goal).length;
  $("message").textContent=pct>=100?"到着おめでとうございます！次の旅先にも出発できます。":`あと ${(p.goal-distance).toFixed(1)} km で ${p.name} に到着です。`;
  $("place").value=state.selected;
+ if(storageFailed)$("message").textContent+="（端末に保存できません。ページを閉じると記録が失われる可能性があります。）";
 }
 $("place").addEventListener("change",e=>{state.selected=e.target.value;save();render()});
 $("add").addEventListener("click",()=>{
  const n=Number($("km").value);
- if(!Number.isFinite(n)||n<=0||n>100){$("message").textContent="0.1〜100 kmの範囲で入力してください。";return}
+ if(!Number.isFinite(n)||n<0.1||n>100||Math.abs(n*10-Math.round(n*10))>1e-7){$("message").textContent="0.1〜100 kmの範囲で、小数第1位まで入力してください。";return}
  state.totals[state.selected]=Math.round((Number(state.totals[state.selected]||0)+n)*10)/10;
  const d=new Date(),key=[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
  if(state.today!==key){state.today=key;state.todayKm=0}
@@ -84,9 +93,9 @@ $("add").addEventListener("click",()=>{
  save();$("km").value="";render();
 });
 $("reset").addEventListener("click",()=>{if(confirm("この旅先の記録をリセットしますか？")){delete state.totals[state.selected];save();render()}});
-const now=new Date(),todayKey=[now.getFullYear(),now.getMonth()+1,now.getDate()].join("-");
-if(state.today!==todayKey){state.today=todayKey;state.todayKm=0;save()}
 render();
+window.addEventListener('focus',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 </script>
 <a href="./index.html" style="display:block;text-align:center;background:#f3ca76;color:#102e38;padding:18px;margin:20px;border-radius:12px;font-weight:bold;">京都バーチャル旅行へ</a>
 
