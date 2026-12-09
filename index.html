@@ -841,9 +841,13 @@ function toggleHideUI() {
 }
 
 // 音演出（Web Audio API）
+let bellContext;
 function playBell() {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    const ctx = bellContext || (bellContext = new Audio());
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
@@ -855,6 +859,7 @@ function playBell() {
     gain.connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + 2.5);
+    osc.onended = () => { osc.disconnect(); gain.disconnect(); };
   } catch (e) {}
 }
 
@@ -937,6 +942,7 @@ function saveOwnerSettings() {
 function initParticles() {
   const canvas = document.getElementById("particle-canvas");
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
   let w = canvas.width = window.innerWidth;
   let h = canvas.height = window.innerHeight;
   window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
@@ -950,6 +956,7 @@ function initParticles() {
   }));
 
   function draw() {
+    if (document.hidden) { requestAnimationFrame(draw); return; }
     ctx.clearRect(0, 0, w, h);
     particles.forEach(p => {
       if (state.weatherId === "rain") {
@@ -982,6 +989,6 @@ function initParticles() {
 
 init();
 </script>
-<a href="./walking-journey.html" style="position:fixed;bottom:8px;right:8px;z-index:1000;background:#24110d;color:#fff;padding:8px 12px;border-radius:8px;font-size:12px">歩行記録</a>
+<nav aria-label="旅行ページ" style="position:fixed;top:8px;right:8px;z-index:1000;display:flex;gap:6px"><a href="./kyoto_first.html" style="background:#24110d;color:#fff;padding:8px 12px;border-radius:8px;font-size:12px">京都の景観・音声</a><a href="./walking-journey.html" style="background:#24110d;color:#fff;padding:8px 12px;border-radius:8px;font-size:12px">歩行記録</a></nav>
 </body>
 </html>
