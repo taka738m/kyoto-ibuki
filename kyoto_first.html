@@ -32,12 +32,12 @@ input,select{width:100%;border:1px solid #cbdcd6;border-radius:10px;padding:12px
 .dest strong{display:block;margin-bottom:4px}
 footer{text-align:center;font-size:12px;color:#71827e;padding:10px 20px 30px}
 .hero{position:relative;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.hero img[hidden]{display:none}.credit{font-size:12px;overflow-wrap:anywhere}a{color:#0b766e}.videoButton{display:block;text-align:center;background:#0b766e;color:white;text-decoration:none;padding:14px;border-radius:12px;margin:10px 0;font-weight:650}.videoButton.secondary{background:#e8f1ee;color:#28544b}
-#panoCanvas{width:100%;height:auto;background:#203b38;border-radius:12px;touch-action:none;display:block}#panoCanvas[hidden]{display:none}.panoControls{display:flex;gap:8px;flex-wrap:wrap}.panoControls button{flex:1} </style>
+#panoCanvas{width:100%;height:auto;background:#203b38;border-radius:12px;touch-action:none;display:block}#panoCanvas[hidden]{display:none}.panoControls{display:flex;gap:8px;flex-wrap:wrap}.panoControls button{flex:1} .hero{height:clamp(220px,60vw,340px)}.dest{display:block;width:100%;text-align:left;background:#fff;color:#203b38;font-weight:400;min-height:64px}.dest.selected{border:2px solid #0b766e}.dest .muted{display:block}.dest:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #b47728;outline-offset:3px}.journey-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.journey-nav a{flex:1;min-width:110px;text-align:center;background:#fff;border:1px solid #cbdcd6;border-radius:12px;padding:12px;text-decoration:none;font-weight:650}.journey-nav a:active{background:#e1eeea}@media(prefers-reduced-motion:reduce){#bar{transition:none}} </style>
 </head>
 <body>
 <header><h1>🌏 あるいて世界旅行</h1><p>京の息吹 — 第一弾・京都五景</p></header>
 <main>
-<p><a href="./index.html" style="color:#0b766e">京の息吹・仮想散歩へ戻る</a></p>
+<nav class="journey-nav" aria-label="旅のメニュー"><a href="#destinations">旅先を選ぶ</a><a href="#walking">距離を記録</a><a href="#kyotoScenery">特別景観</a></nav><p><a href="./index.html">京の息吹・仮想散歩へ戻る</a></p>
 <section class="card">
 <div class="hero"><span id="scene">⛩️</span><img id="photo" alt="" hidden></div><p class="credit" id="credit">写真を読み込み中…</p>
 <div class="muted">現在の旅先</div>
@@ -48,7 +48,7 @@ footer{text-align:center;font-size:12px;color:#71827e;padding:10px 20px 30px}
 <div class="track"><div id="bar"></div></div>
 <p class="muted" id="progress">目的地まで、旅を始めましょう。</p>
 </section>
-<section class="card">
+<section class="card" id="walking">
 <h2>🚶 今日歩いた距離を記録</h2>
 <p class="muted">スマートフォンの歩数計などで確認した距離を入力してください。数値はこの画面で計算します。</p>
 <div style="background:#f0faf6;padding:12px;border-radius:12px;margin-bottom:16px"><strong>ヘルスケアの距離を取り込む</strong><p class="muted">ショートカットを実行してから、iCloud Drive → Shortcuts → walking を選択してください。同じ日付の距離は増加分だけ記録します。</p><input type="file" id="walkingFile" aria-label="歩行距離ファイルを選択"><p id="importNotice" class="muted" aria-live="polite"></p></div><label for="km">歩いた距離（km）</label>
@@ -56,13 +56,13 @@ footer{text-align:center;font-size:12px;color:#71827e;padding:10px 20px 30px}
 <button id="reset" style="background:#e8f1ee;color:#28544b">この旅先の距離をリセット</button>
 <p class="muted" id="notice" aria-live="polite"></p>
 </section>
-<section class="card">
+<section class="card" id="destinations">
 <h2>🧭 次の旅先を選ぶ</h2>
-<div class="dest selected" data-place="kyoto"><strong>⛩️ 伏見稲荷大社</strong><span class="muted">旅の目標 5 km</span></div>
-<div class="dest" data-place="kiyomizu"><strong>🏯 清水寺</strong><span class="muted">旅の目標 3 km</span></div>
-<div class="dest" data-place="kinkaku"><strong>✨ 金閣寺</strong><span class="muted">旅の目標 2 km</span></div>
-<div class="dest" data-place="arashiyama"><strong>🎋 嵐山・竹林の小径</strong><span class="muted">旅の目標 4 km</span></div>
-<div class="dest" data-place="gion"><strong>🏮 祇園・花見小路</strong><span class="muted">旅の目標 3 km</span></div>
+<button type="button" class="dest selected" data-place="kyoto" aria-pressed="false"><strong>⛩️ 伏見稲荷大社</strong><span class="muted">旅の目標 5 km</span></button>
+<button type="button" class="dest" data-place="kiyomizu" aria-pressed="false"><strong>🏯 清水寺</strong><span class="muted">旅の目標 3 km</span></button>
+<button type="button" class="dest" data-place="kinkaku" aria-pressed="false"><strong>✨ 金閣寺</strong><span class="muted">旅の目標 2 km</span></button>
+<button type="button" class="dest" data-place="arashiyama" aria-pressed="false"><strong>🎋 嵐山・竹林の小径</strong><span class="muted">旅の目標 4 km</span></button>
+<button type="button" class="dest" data-place="gion" aria-pressed="false"><strong>🏮 祇園・花見小路</strong><span class="muted">旅の目標 3 km</span></button>
 </section>
 <section class="card">
 <h2>🎬 旅先の観光動画</h2>
@@ -99,7 +99,7 @@ $("scene").textContent=p.emoji;$("place").textContent=p.name;
 $("description").textContent=p.desc;$("distance").textContent=total.toFixed(1);
 $("bar").style.width=pct+"%";
 $("progress").textContent=total>=p.goal?"🎉 目的地に到着しました！旅先の景色を楽しみましょう。":"目的地まであと "+(p.goal-total).toFixed(1)+" km（"+Math.round(pct)+"%）";
-document.querySelectorAll(".dest").forEach(el=>el.classList.toggle("selected",el.dataset.place===current));
+document.querySelectorAll(".dest").forEach(el=>{const active=el.dataset.place===current;el.classList.toggle("selected",active);el.setAttribute("aria-pressed",String(active));});
 }
 $("add").addEventListener("click",()=>{
 const n=Number($("km").value);
