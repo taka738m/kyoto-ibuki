@@ -708,13 +708,13 @@ function renderAll() {
 
   if (state.isPremium) {
     badge.classList.add("premium");
-    planText.textContent = "★ 有料会員";
+    planText.textContent = "★ プレミアム体験";
     prBanner.classList.add("hidden");
     mixerLabel.textContent = "音調合";
     downgradeBtn.classList.remove("hidden");
   } else {
     badge.classList.remove("premium");
-    planText.textContent = "無料 / 500円";
+    planText.textContent = "無料体験版";
     prBanner.classList.remove("hidden");
     mixerLabel.textContent = "音調合 🔒";
     downgradeBtn.classList.add("hidden");
@@ -898,11 +898,7 @@ function closeModal(id) {
 }
 
 function goStripeCheckout() {
-  if (!state.stripeUrl || state.stripeUrl === "https://buy.stripe.com/") {
-    alert("オーナー設定にStripe Payment Link URLを設定すると、ここから決済画面へ移動します。");
-    return;
-  }
-  window.open(state.stripeUrl, "_blank");
+  alert("現在は無料体験期間です。決済・課金は開始していません。");
 }
 
 function verifyPasscode() {
