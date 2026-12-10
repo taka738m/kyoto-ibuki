@@ -83,7 +83,7 @@ try{const saved=JSON.parse(localStorage.getItem(key));if(saved){if(saved.importe
 function save(){try{localStorage.setItem(key,JSON.stringify({current,distances,imported}));return true}catch(e){return false}}
 const pages={"kyoto": "伏見稲荷大社", "kiyomizu": "清水寺", "kinkaku": "鹿苑寺", "arashiyama": "嵐山", "gion": "花見小路通"};
 // Optional original AI scenery assets. Only register files after visual review.
-const originalScenery = {};
+const originalScenery = {kyoto:'./fushimi-inari.jpg'};
 let photoRequest=0;
 async function loadPhoto(){const seq=++photoRequest,place=current;const img=$("photo"),credit=$("credit");img.hidden=true;img.removeAttribute("src");credit.textContent="写真を読み込み中…";
 const original=originalScenery[place];
