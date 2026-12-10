@@ -106,7 +106,10 @@ const $=id=>document.getElementById(id);
 const videoQueries={"kyoto": "京都 伏見稲荷大社", "kiyomizu": "京都 清水寺", "kinkaku": "京都 金閣寺", "arashiyama": "京都 嵐山・竹林の小径", "gion": "京都 祇園・花見小路"};
 function render(){
 const q=videoQueries[current];
-$("overall").textContent="京都五景："+Object.keys(places).filter(k=>distances[k]>=places[k].goal).length+" / 5 か所到着";
+const arrived=Object.keys(places).filter(k=>distances[k]>=places[k].goal).length;
+const totalGoal=Object.values(places).reduce((sum,p)=>sum+p.goal,0);
+const traveled=Object.keys(places).reduce((sum,k)=>sum+Math.min(distances[k],places[k].goal),0);
+$("overall").textContent=arrived===5?"京都五景 完踏！ 時代を超える旅の記念":"京都五景："+arrived+" / 5 か所到着・全体 "+Math.floor(traveled/totalGoal*100)+"%";
 $("videoPlace").textContent=places[current].name+"の景色を動画で楽しみましょう。";
 $("videoLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q+" 4K");
 $("panoramaLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q+" 360 VR");
