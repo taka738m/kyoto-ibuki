@@ -105,9 +105,9 @@ $("videoLink").href="https://www.youtube.com/results?search_query="+encodeURICom
 $("panoramaLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q+" 360 VR");
 const total=distances[current],p=places[current],pct=Math.min(100,total/p.goal*100);
 $("scene").textContent=p.emoji;$("place").textContent=p.name;
-$("description").textContent=p.desc;$("distance").textContent=total.toFixed(1);
+$("description").textContent=p.desc;$("distance").textContent=total.toFixed(2).replace(/0$/,"");
 $("bar").style.width=pct+"%";$("journeyProgress").setAttribute("aria-valuenow",String(Math.round(pct)));$("milestone").textContent=pct>=100?"旅の記念：到着達成":pct>=75?"あと少しで目的地です":pct>=50?"旅の折り返し地点を通過しました":pct>=25?"旅の4分の1を達成しました":"自分のペースで京都の旅を楽しみましょう。";
-$("progress").textContent=total>=p.goal?"🎉 目的地に到着しました！旅先の景色を楽しみましょう。":"目的地まであと "+(p.goal-total).toFixed(1)+" km（"+Math.round(pct)+"%）";
+$("progress").textContent=total>=p.goal?"🎉 目的地に到着しました！旅先の景色を楽しみましょう。":"目的地まであと "+(p.goal-total).toFixed(2).replace(/0$/,"")+" km（"+Math.round(pct)+"%）";
 document.querySelectorAll(".dest").forEach(el=>{const active=el.dataset.place===current;el.classList.toggle("selected",active);el.setAttribute("aria-pressed",String(active));let mark=el.querySelector(".destination-progress");if(!mark){mark=document.createElement("span");mark.className="destination-progress muted";el.appendChild(mark);}const k=el.dataset.place;mark.textContent=distances[k]>=places[k].goal?"到着済み":Math.floor(Math.min(100,distances[k]/places[k].goal*100))+"% 達成";});
 }
 $("add").addEventListener("click",()=>{
@@ -140,13 +140,13 @@ const player=$("riverAudio"), status=$("soundStatus");
 const ambientProfiles={kyoto:["森の風",650,"lowpass"],kiyomizu:["東山の風",950,"lowpass"],kinkaku:["静かな水辺",420,"lowpass"],arashiyama:["川のせせらぎ",0,"lowpass"],gion:["夜のそよ風",320,"lowpass"]};
 let ambientContext,ambientSource,ambientGain,ambientFilter,ambientRequest=0;
 function stopAmbient(){if(ambientFilter){ambientFilter.disconnect();ambientFilter=null;}if(ambientSource){try{ambientSource.stop();ambientSource.disconnect();}catch(e){}ambientSource=null;}if(ambientGain){ambientGain.disconnect();ambientGain=null;}}
-async function startAmbient(){stopRiver();const request=ambientRequest,place=current,profile=ambientProfiles[place];if(place==="arashiyama"){await player.play();return;}const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error("unsupported");const ac=ambientContext||(ambientContext=new Audio());await ac.resume();if(request!==ambientRequest||current!==place||document.hidden)return;stopAmbient();const buffer=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),samples=buffer.getChannelData(0);let last=0;for(let i=0;i<samples.length;i++){last=.96*last+.04*(Math.random()*2-1);samples[i]=last;}const source=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();source.buffer=buffer;source.loop=true;filter.type=profile[2];filter.frequency.value=profile[1];gain.gain.value=Number($("soundVolume").value)/100*.65;source.connect(filter);filter.connect(gain);gain.connect(ac.destination);source.start();ambientSource=source;ambientGain=gain;ambientFilter=filter;status.textContent="合成環境音を再生中";}
+async function startAmbient(){stopRiver();const request=ambientRequest,place=current,profile=ambientProfiles[place];if(place==="arashiyama"){await player.play();if(current!=="arashiyama"||document.hidden)player.pause();return;}const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error("unsupported");const ac=ambientContext||(ambientContext=new Audio());await ac.resume();if(request!==ambientRequest||current!==place||document.hidden)return;stopAmbient();const buffer=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),samples=buffer.getChannelData(0);let last=0;for(let i=0;i<samples.length;i++){last=.96*last+.04*(Math.random()*2-1);samples[i]=last;}const source=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();source.buffer=buffer;source.loop=true;filter.type=profile[2];filter.frequency.value=profile[1];gain.gain.value=Number($("soundVolume").value)/100*.65;source.connect(filter);filter.connect(gain);gain.connect(ac.destination);source.start();ambientSource=source;ambientGain=gain;ambientFilter=filter;status.textContent="合成環境音を再生中";}
 function updateAmbient(){stopRiver();$("ambientTitle").textContent="🎧 "+ambientProfiles[current][0];player.hidden=current!=="arashiyama";}
 document.querySelectorAll(".dest").forEach(el=>el.addEventListener("click",updateAmbient));
 player.addEventListener("playing",()=>status.textContent="再生中");
 player.addEventListener("pause",()=>{if(!ambientSource)status.textContent="停止中";});
 player.addEventListener("error",()=>status.textContent="音声を読み込めませんでした。");
-$("soundStart").onclick=()=>{startAmbient().catch(()=>{status.textContent="音声を再生できませんでした。";});};
+$("soundStart").onclick=()=>{const pending=startAmbient(),request=ambientRequest;pending.catch(()=>{if(request===ambientRequest)status.textContent="音声を再生できませんでした。";});};
 function stopRiver(){ambientRequest++;stopAmbient();player.pause();try{player.currentTime=0}catch(e){}status.textContent="停止中";}
 $("soundStop").onclick=stopRiver;$("soundVolume").oninput=()=>{try{player.volume=Number($("soundVolume").value)/100;if(ambientGain)ambientGain.gain.value=Number($("soundVolume").value)/100*.65}catch(e){}};
 updateAmbient();
