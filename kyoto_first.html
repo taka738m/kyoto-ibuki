@@ -84,9 +84,16 @@ function save(){try{localStorage.setItem(key,JSON.stringify({current,distances,i
 const pages={"kyoto": "伏見稲荷大社", "kiyomizu": "清水寺", "kinkaku": "鹿苑寺", "arashiyama": "嵐山", "gion": "花見小路通"};
 // Optional original AI scenery assets. Only register files after visual review.
 const originalScenery = {kyoto:'./fushimi-inari.jpg',arashiyama:'./arashiyama.jpg',kiyomizu:'./kiyomizu.jpg',kinkaku:'./kinkaku.jpg',gion:'./gion.jpg'};
+// Additional authored scenes can be registered by destination, season, time and weather.
+// Only use assets that have actually been uploaded and reviewed.
+const sceneryVariants={};
+function resolveScenery(place,season="default",time="default",weather="default"){
+ const variants=sceneryVariants[place]||{};
+ return variants[[season,time,weather].join(":")]||originalScenery[place];
+}
 let photoRequest=0;
 async function loadPhoto(){const seq=++photoRequest,place=current;const img=$("photo"),credit=$("credit");$("sceneAttribution").hidden=true;img.onload=null;img.onerror=null;img.hidden=true;img.removeAttribute("src");credit.textContent="景観を読み込み中…";
-const original=originalScenery[place];
+const original=resolveScenery(place);
 if(original){
  const loaded=await new Promise(resolve=>{const probe=new Image();const timer=setTimeout(()=>{probe.onload=null;probe.onerror=null;resolve(false)},25000);probe.onload=()=>{clearTimeout(timer);resolve(true)};probe.onerror=()=>{clearTimeout(timer);resolve(false)};probe.src=original;});
  if(seq!==photoRequest)return;
