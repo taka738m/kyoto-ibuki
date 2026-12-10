@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b766e">
-<title>あるいて世界旅行</title>
+<title>京の息吹 — 時代を超えて旅する京都</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#f2f7f5;color:#203b38}
@@ -33,10 +33,10 @@ input,select{width:100%;border:1px solid #cbdcd6;border-radius:10px;padding:12px
 footer{text-align:center;font-size:12px;color:#71827e;padding:10px 20px 30px}
 .hero{position:relative;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.hero img[hidden]{display:none}.credit{font-size:12px;overflow-wrap:anywhere}a{color:#0b766e}.videoButton{display:block;text-align:center;background:#0b766e;color:white;text-decoration:none;padding:14px;border-radius:12px;margin:10px 0;font-weight:650}.videoButton.secondary{background:#e8f1ee;color:#28544b}
 #panoCanvas{width:100%;height:auto;background:#203b38;border-radius:12px;touch-action:none;display:block}#panoCanvas[hidden]{display:none}.panoControls{display:flex;gap:8px;flex-wrap:wrap}.panoControls button{flex:1} .hero{height:clamp(220px,60vw,340px)}.dest{display:block;width:100%;text-align:left;background:#fff;color:#203b38;font-weight:400;min-height:64px}.dest.selected{border:2px solid #0b766e}.dest .muted{display:block}.dest:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #b47728;outline-offset:3px}.journey-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.journey-nav a{flex:1;min-width:110px;text-align:center;background:#fff;border:1px solid #cbdcd6;border-radius:12px;padding:12px;text-decoration:none;font-weight:650}.journey-nav a:active{background:#e1eeea}@media(prefers-reduced-motion:reduce){#bar{transition:none}} /* Kyoto Ibuki visual direction */
-body{background:#211e19;color:#f7eedc}header{background:linear-gradient(120deg,#302219,#61412c);border-bottom:1px solid #a9875b;padding:28px 20px}header h1{font-family:"Hiragino Mincho ProN",serif;letter-spacing:.08em}header p{color:#e8d4b8}.card{background:#342b22;color:#fff4e3;border:1px solid #695541;box-shadow:0 5px 18px #0003}.muted,footer{color:#ddcbb3}.big{color:#f4cc85}.track{background:#5a4937}#bar{background:#d7aa61}.hero{height:clamp(260px,75vw,420px);background:linear-gradient(135deg,#66321c,#33291c)}.dest,.journey-nav a{background:#443629;color:#fff4e3;border-color:#80674b}.dest.selected{background:#5c4530;border-color:#e5bd78}.dest .muted{color:#e3cba7}a{color:#f4cc85}.credit a{color:#f4cc85}button,.videoButton{background:#8a512c;color:#fff}.videoButton.secondary{background:#554333;color:#fff4e3}#walking>div[style]{background:#493b2e!important} .scene-expand{position:absolute;right:12px;bottom:12px;z-index:2;background:#211e19d9;border:1px solid #e5bd78;color:#fff;padding:12px}.hero.immersive{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:9999;margin:0;border-radius:0;background:#211e19}.hero.immersive img{object-fit:contain}.hero.immersive .scene-expand{bottom:max(20px,env(safe-area-inset-bottom));right:20px}body.scene-open{overflow:hidden}</style>
+body{background:#211e19;color:#f7eedc}header{background:linear-gradient(120deg,#302219,#61412c);border-bottom:1px solid #a9875b;padding:28px 20px}header h1{font-family:"Hiragino Mincho ProN",serif;letter-spacing:.08em}header p{color:#e8d4b8}.card{background:#342b22;color:#fff4e3;border:1px solid #695541;box-shadow:0 5px 18px #0003}.muted,footer{color:#ddcbb3}.big{color:#f4cc85}.track{background:#5a4937}#bar{background:#d7aa61}.hero{height:clamp(260px,75vw,420px);background:linear-gradient(135deg,#66321c,#33291c)}.dest,.journey-nav a{background:#443629;color:#fff4e3;border-color:#80674b}.dest.selected{background:#5c4530;border-color:#e5bd78}.dest .muted{color:#e3cba7}a{color:#f4cc85}.credit a{color:#f4cc85}button,.videoButton{background:#8a512c;color:#fff}.videoButton.secondary{background:#554333;color:#fff4e3}#walking>div[style]{background:#493b2e!important} .scene-expand{position:absolute;right:12px;bottom:12px;z-index:2;background:#211e19d9;border:1px solid #e5bd78;color:#fff;padding:12px}.hero.immersive{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:9999;margin:0;border-radius:0;background:#211e19}.hero.immersive img{object-fit:contain}.hero.immersive .scene-expand{bottom:max(20px,env(safe-area-inset-bottom));right:20px}body.scene-open{overflow:hidden}.tagline{margin-top:8px;color:#f4cc85;letter-spacing:.12em}.destination-progress{margin-top:4px}#milestone{color:#f4cc85}</style>
 </head>
 <body>
-<header><h1>🌏 あるいて世界旅行</h1><p>京の息吹 — 第一弾・京都五景</p></header>
+<header><h1>🌏 あるいて世界旅行</h1><p>京の息吹 — 第一弾・京都五景</p><p class="tagline">時代を超えて旅する京都</p></header>
 <main>
 <nav class="journey-nav" aria-label="旅のメニュー"><a href="#destinations">旅先を選ぶ</a><a href="#walking">距離を記録</a><a href="#kyotoScenery">特別景観</a></nav><p><a href="./index.html">京の息吹・仮想散歩へ戻る</a></p>
 <section class="card">
@@ -46,7 +46,7 @@ body{background:#211e19;color:#f7eedc}header{background:linear-gradient(120deg,#
 <p class="muted" id="description">朱色の鳥居が連なる道を、ゆっくり歩く旅。</p>
 <div class="muted">旅の進み具合</div><p id="overall" class="muted"></p>
 <div class="big"><span id="distance">0.0</span> km</div>
-<div class="track"><div id="bar"></div></div>
+<div class="track" id="journeyProgress" role="progressbar" aria-label="旅の達成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div><p id="milestone" class="muted" aria-live="polite"></p>
 <p class="muted" id="progress">目的地まで、旅を始めましょう。</p>
 </section>
 <section class="card" id="walking">
@@ -106,9 +106,9 @@ $("panoramaLink").href="https://www.youtube.com/results?search_query="+encodeURI
 const total=distances[current],p=places[current],pct=Math.min(100,total/p.goal*100);
 $("scene").textContent=p.emoji;$("place").textContent=p.name;
 $("description").textContent=p.desc;$("distance").textContent=total.toFixed(1);
-$("bar").style.width=pct+"%";
+$("bar").style.width=pct+"%";$("journeyProgress").setAttribute("aria-valuenow",String(Math.round(pct)));$("milestone").textContent=pct>=100?"旅の記念：到着達成":pct>=75?"あと少しで目的地です":pct>=50?"旅の折り返し地点を通過しました":pct>=25?"旅の4分の1を達成しました":"自分のペースで京都の旅を楽しみましょう。";
 $("progress").textContent=total>=p.goal?"🎉 目的地に到着しました！旅先の景色を楽しみましょう。":"目的地まであと "+(p.goal-total).toFixed(1)+" km（"+Math.round(pct)+"%）";
-document.querySelectorAll(".dest").forEach(el=>{const active=el.dataset.place===current;el.classList.toggle("selected",active);el.setAttribute("aria-pressed",String(active));});
+document.querySelectorAll(".dest").forEach(el=>{const active=el.dataset.place===current;el.classList.toggle("selected",active);el.setAttribute("aria-pressed",String(active));let mark=el.querySelector(".destination-progress");if(!mark){mark=document.createElement("span");mark.className="destination-progress muted";el.appendChild(mark);}const k=el.dataset.place;mark.textContent=distances[k]>=places[k].goal?"到着済み":Math.floor(Math.min(100,distances[k]/places[k].goal*100))+"% 達成";});
 }
 $("add").addEventListener("click",()=>{
 const n=Number($("km").value);
