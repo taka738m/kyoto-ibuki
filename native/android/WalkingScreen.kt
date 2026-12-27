@@ -21,6 +21,15 @@ fun WalkingScreen() {
     val context = LocalContext.current
     val reader = remember(context) { WalkingDistance(context) }
     val scope = rememberCoroutineScope()
+    val ledger = remember(context) { JourneyLedger(context) }
+    val destinations = linkedMapOf("kyoto" to "伏見稲荷大社", "kiyomizu" to "清水寺", "kinkaku" to "金閣寺", "arashiyama" to "嵐山", "gion" to "祇園")
+    var destination by remember { mutableStateOf("kyoto") }
+    var progress by remember { mutableStateOf(0.0) }
+    var expanded by remember { mutableStateOf(false) }
+    LaunchedEffect(destination) {
+        try { progress = ledger.progress(destination) }
+        catch (e: Exception) { progress = 0.0 }
+    }
     val owner = LocalLifecycleOwner.current
     var distance by remember { mutableStateOf<WalkingDistance.DailyDistance?>(null) }
     var status by remember { mutableStateOf("Health Connect の接続状況を確認してください。") }
@@ -33,7 +42,11 @@ fun WalkingScreen() {
         scope.launch {
             try {
                 distance = reader.today()
-                status = distance?.let { it.date + " の取得距離" } ?: "距離データがありません。"
+                status = distance?.let {
+                    val added = ledger.apply(it, destination)
+                    progress = ledger.progress(destination)
+                    "新たに %.2f km を旅に反映しました。".format(added)
+                } ?: "距離データがありません。"
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -63,12 +76,27 @@ fun WalkingScreen() {
         Text(distance?.let { "%.2f km".format(it.km) } ?: "— km",
             style = MaterialTheme.typography.displayMedium)
         Text(status)
+        Box {
+            OutlinedButton(enabled = !busy, onClick = { expanded = true }) {
+                Text(destinations[destination] ?: destination)
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                destinations.forEach { (key, name) ->
+                    DropdownMenuItem(text = { Text(name) }, onClick = {
+                        if (!busy) destination = key
+                        expanded = false
+                    })
+                }
+            }
+        }
+        LinearProgressIndicator(progress = progress.toFloat())
+        Text("旅の達成率 " + (progress * 100).toInt() + "%")
         Button(enabled = !busy, onClick = {
             if (reader.sdkStatus() == HealthConnectClient.SDK_AVAILABLE) {
                 launcher.launch(reader.permissions)
             } else status = "Health Connect が利用できません。"
         }) { Text("Health Connect に接続") }
         OutlinedButton(enabled = !busy, onClick = { refresh() }) { Text("距離を更新") }
-        Text("歩行以外の移動距離を含む場合があります。旅への反映は開発中です。")
+        Text("歩行以外の移動距離を含む場合があります。新規取得分は選択中の旅先に加算します。")
     }
 }
