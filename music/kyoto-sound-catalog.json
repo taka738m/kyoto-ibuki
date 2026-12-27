@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "status": "draft",
+  "imageDisclosure": {
+    "ja": "AI生成の架空の演奏者です。",
+    "en": "AI-generated fictional performer."
+  },
+  "tracks": [
+    {
+      "id": "white-kinkaku",
+      "ja": "白い金閣",
+      "en": "White Golden Pavilion",
+      "season": "winter",
+      "spot": "kinkaku",
+      "filename": "white-kinkaku.mp3",
+      "status": "registered-in-web-playback-unverified"
+    },
+    {
+      "id": "yoiyoiyama",
+      "ja": "宵々山",
+      "en": "Yoiyoiyama",
+      "season": "summer",
+      "spot": "gion",
+      "filename": "yoiyoiyama.mp3",
+      "status": "registered-in-web-playback-unverified"
+    },
+    {
+      "id": "kamo",
+      "ja": "鴨川、等間隔",
+      "en": "Along the Kamo River",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "bamboo",
+      "ja": "嵐山の竹林",
+      "en": "Arashiyama Bamboo Grove",
+      "spot": "arashiyama",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "canal",
+      "ja": "疏水の流れ",
+      "en": "Flow of the Canal",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "moon",
+      "ja": "清水の月",
+      "en": "Moon over Kiyomizu",
+      "spot": "kiyomizu",
+      "status": "audio-upload-pending"
+    }
+  ]
+}
