@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "imageDisclosure": {
     "ja": "AI生成の架空の演奏者です。",
@@ -48,6 +48,55 @@
       "ja": "清水の月",
       "en": "Moon over Kiyomizu",
       "spot": "kiyomizu",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "moss",
+      "ja": "苔庭の水琴",
+      "en": "Moss Garden",
+      "theme": "garden",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "higashiyama",
+      "ja": "東山の朝",
+      "en": "Morning in Higashiyama",
+      "theme": "higashiyama",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "moon-orchestra",
+      "ja": "清水の月・オーケストラ版",
+      "en": "Moon over Kiyomizu — Orchestra",
+      "theme": "kiyomizu",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "moon-disco",
+      "ja": "清水の月・ディスコ版",
+      "en": "Moon over Kiyomizu — Disco",
+      "theme": "kiyomizu",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "wind-hill",
+      "ja": "風見の丘",
+      "en": "Wind Hill",
+      "theme": "garden",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "norikura",
+      "ja": "乗鞍岳・空の池",
+      "en": "Sky Pond",
+      "theme": "garden",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "kisokoma",
+      "ja": "木曽駒ヶ岳・千畳敷から頂へ",
+      "en": "From Senjojiki to the Summit",
+      "theme": "higashiyama",
       "status": "audio-upload-pending"
     }
   ]
