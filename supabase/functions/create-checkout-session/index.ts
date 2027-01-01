@@ -16,6 +16,8 @@ Deno.serve(async req => {
     const anon = Deno.env.get("SUPABASE_ANON_KEY");
     const secret = Deno.env.get("STRIPE_SECRET_KEY");
     const priceId = Deno.env.get("STRIPE_PRICE_ID");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if(!serviceKey || Deno.env.get("KYOTO_TEST_CHECKOUT_ENABLED") !== "true") return json({error:"Test checkout disabled"},503);
     if(!url || !anon || !secret?.startsWith("sk_test_") || !priceId) return json({error:"Test configuration required"},503);
     const client = createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
     const {data:{user},error} = await client.auth.getUser(token);
@@ -30,6 +32,11 @@ Deno.serve(async req => {
       success_url:returnUrl+"?checkout=test_success",cancel_url:returnUrl+"?checkout=cancel"
     },{idempotencyKey:"kyoto-test-"+user.id+"-"+Math.floor(Date.now()/300000)});
     if(!session.url || session.livemode) return json({error:"Checkout unavailable"},502);
+    const admin = createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+    const {error:bindingError} = await admin.from("test_checkout_bindings").upsert({session_id:session.id,user_id:user.id},{onConflict:"session_id",ignoreDuplicates:true});
+    if(bindingError) return json({error:"Checkout binding unavailable"},503);
+    const {data:binding,error:readError} = await admin.from("test_checkout_bindings").select("user_id").eq("session_id",session.id).single();
+    if(readError || binding?.user_id !== user.id) return json({error:"Checkout binding mismatch"},503);
     return json({url:session.url,test:true});
   } catch { return json({error:"Checkout unavailable"},500); }
 });
