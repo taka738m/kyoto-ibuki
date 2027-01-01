@@ -23,7 +23,10 @@ fun WalkingScreen() {
     val scope = rememberCoroutineScope()
     val ledger = remember(context) { JourneyLedger(context) }
     val destinations = linkedMapOf("kyoto" to "伏見稲荷大社", "kiyomizu" to "清水寺", "kinkaku" to "金閣寺", "arashiyama" to "嵐山", "gion" to "祇園")
-    var destination by remember { mutableStateOf("kyoto") }
+    val selectionPrefs = remember(context) { context.getSharedPreferences("kyotoJourneySelection", android.content.Context.MODE_PRIVATE) }
+    var destination by remember(selectionPrefs) {
+        mutableStateOf(selectionPrefs.getString("destination", "kyoto")?.takeIf { it in destinations } ?: "kyoto")
+    }
     var progress by remember { mutableStateOf(0.0) }
     var expanded by remember { mutableStateOf(false) }
     LaunchedEffect(destination) {
@@ -85,7 +88,10 @@ fun WalkingScreen() {
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 destinations.forEach { (key, name) ->
                     DropdownMenuItem(text = { Text(name) }, onClick = {
-                        if (!busy) destination = key
+                        if (!busy) {
+                            destination = key
+                            selectionPrefs.edit().putString("destination", key).apply()
+                        }
                         expanded = false
                     })
                 }
