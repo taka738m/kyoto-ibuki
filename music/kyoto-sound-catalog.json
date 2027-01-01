@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "draft",
   "imageDisclosure": {
     "ja": "AI生成の架空の演奏者です。",
@@ -97,6 +97,68 @@
       "ja": "木曽駒ヶ岳・千畳敷から頂へ",
       "en": "From Senjojiki to the Summit",
       "theme": "higashiyama",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "inari-torii",
+      "ja": "稲荷・千本鳥居",
+      "en": "Inari Torii Gates",
+      "spot": "kyoto",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "spring-sakura",
+      "ja": "桜の道",
+      "en": "Cherry Blossom Path",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "spring-green",
+      "ja": "新緑の風",
+      "en": "Fresh Green Breeze",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "fantasy-snow",
+      "ja": "雪景色",
+      "en": "Snow Landscape",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "fantasy-moon",
+      "ja": "月夜",
+      "en": "Moonlit Night",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "fantasy-mist",
+      "ja": "朝霧",
+      "en": "Morning Mist",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "autumn-violin",
+      "ja": "紅葉の夕暮れ",
+      "en": "Autumn Twilight",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "bamboo-koto",
+      "ja": "竹林の庭",
+      "en": "Bamboo Garden",
+      "spot": "arashiyama",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "rain-piano",
+      "ja": "雨の小径",
+      "en": "Rainy Path",
+      "status": "audio-upload-pending"
+    },
+    {
+      "id": "temple-orchestra",
+      "ja": "悠久の伽藍",
+      "en": "Timeless Temple",
       "status": "audio-upload-pending"
     }
   ]
