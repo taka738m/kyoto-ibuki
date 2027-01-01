@@ -71,6 +71,7 @@ struct WalkingView: View {
     private func refresh() {
         guard !busy else { return }
         busy = true
+        let target = destination
         distance = nil
         status = "距離を読み取り中…"
         reader.today { result in
@@ -80,7 +81,7 @@ struct WalkingView: View {
                 case .success(let value):
                     distance = value
                     do {
-                        let added = try ledger.apply(value, destination: destination)
+                        let added = try ledger.apply(value, destination: target)
                         progress = try ledger.progress(destination: destination)
                         status = String(format: "新たに %.2f km を旅に反映しました。", added)
                     } catch {
