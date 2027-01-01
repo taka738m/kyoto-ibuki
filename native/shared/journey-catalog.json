@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "series": [
+    {
+      "id": "kyoto-001",
+      "title": {
+        "ja": "京都五景",
+        "en": "Five Views of Kyoto"
+      },
+      "destinations": [
+        {
+          "id": "kyoto-001:kyoto",
+          "legacyId": "kyoto",
+          "name": {
+            "ja": "伏見稲荷大社",
+            "en": "Fushimi Inari Shrine"
+          },
+          "goalKm": 5
+        },
+        {
+          "id": "kyoto-001:kiyomizu",
+          "legacyId": "kiyomizu",
+          "name": {
+            "ja": "清水寺",
+            "en": "Kiyomizu-dera"
+          },
+          "goalKm": 3
+        },
+        {
+          "id": "kyoto-001:kinkaku",
+          "legacyId": "kinkaku",
+          "name": {
+            "ja": "金閣寺",
+            "en": "Kinkaku-ji"
+          },
+          "goalKm": 2
+        },
+        {
+          "id": "kyoto-001:arashiyama",
+          "legacyId": "arashiyama",
+          "name": {
+            "ja": "嵐山",
+            "en": "Arashiyama"
+          },
+          "goalKm": 4
+        },
+        {
+          "id": "kyoto-001:gion",
+          "legacyId": "gion",
+          "name": {
+            "ja": "祇園",
+            "en": "Gion"
+          },
+          "goalKm": 3
+        }
+      ]
+    }
+  ]
+}
