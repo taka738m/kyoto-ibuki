@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {parseJourneyCatalog,journeyProgress} from "./journey-catalog.mjs";
+const raw = () => JSON.parse(readFileSync(new URL("./journey-catalog.json",import.meta.url),"utf8"));
+test("five destinations",()=>assert.equal(parseJourneyCatalog(raw()).size,5));
+test("halfway",()=>assert.equal(journeyProgress(parseJourneyCatalog(raw()).get("kyoto-001:kyoto"),2.5),0.5));
+test("cap progress",()=>assert.equal(journeyProgress(parseJourneyCatalog(raw()).get("kyoto-001:kinkaku"),3),1));
+test("reject version",()=>{const c=raw();c.schemaVersion=2;assert.throws(()=>parseJourneyCatalog(c));});
+test("reject zero goal",()=>{const c=raw();c.series[0].destinations[0].goalKm=0;assert.throws(()=>parseJourneyCatalog(c));});
+test("reject duplicate",()=>{const c=raw();c.series[0].destinations.push(c.series[0].destinations[0]);assert.throws(()=>parseJourneyCatalog(c));});
