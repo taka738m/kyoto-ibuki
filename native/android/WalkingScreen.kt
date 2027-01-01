@@ -38,13 +38,14 @@ fun WalkingScreen() {
     fun refresh() {
         if (busy) return
         busy = true
+        val target = destination
         distance = null
         scope.launch {
             try {
                 distance = reader.today()
                 status = distance?.let {
-                    val added = ledger.apply(it, destination)
-                    progress = ledger.progress(destination)
+                    val added = ledger.apply(it, target)
+                    progress = ledger.progress(target)
                     "新たに %.2f km を旅に反映しました。".format(added)
                 } ?: "距離データがありません。"
             } catch (e: CancellationException) {
@@ -62,9 +63,10 @@ fun WalkingScreen() {
         else status = "距離の読み取り許可が必要です。"
     }
 
+    val latestRefresh by rememberUpdatedState(newValue = { refresh() })
     DisposableEffect(owner, reader) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) refresh()
+            if (event == Lifecycle.Event.ON_RESUME) latestRefresh()
         }
         owner.lifecycle.addObserver(observer)
         onDispose { owner.lifecycle.removeObserver(observer) }
