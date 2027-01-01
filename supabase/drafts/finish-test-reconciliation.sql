@@ -4,11 +4,11 @@ create or replace function public.finish_test_reconciliation(
  p_status text,p_period_end timestamptz
 ) returns boolean language plpgsql security invoker set search_path=''
 as $$
-declare g bigint;
+declare g bigint; done bigint;
 begin
- select generation into g from public.test_reconciliation_queue
+ select generation, completed_generation into g, done from public.test_reconciliation_queue
  where subscription_id=p_subscription_id for update;
- if not found or g is distinct from p_generation then return false; end if;
+ if not found or g is distinct from p_generation or done >= g then return false; end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text,0));
  insert into public.test_memberships(user_id,stripe_customer_id,stripe_subscription_id,status,current_period_end)
  values(p_user_id,p_customer_id,p_subscription_id,p_status,p_period_end)
