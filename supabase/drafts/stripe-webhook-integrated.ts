@@ -21,10 +21,11 @@ Deno.serve(async req=>{
  if(error || !b || session.client_reference_id!==b.user_id) return new Response("Binding unavailable",{status:503});
  const s=await stripe.subscriptions.retrieve(subId);
  const item=s.items.data[0];
- if(s.livemode || s.metadata.user_id!==b.user_id || (typeof s.customer==="string"?s.customer:s.customer.id)!==customer || s.items.data.length!==1 || s.items.has_more || item.price.id!==price || item.price.currency!=="jpy" || item.price.unit_amount!==500 || item.price.recurring?.interval!=="month" || item.price.recurring.interval_count!==1 || item.quantity!==1) return new Response("Invalid subscription",{status:422});
+ if(s.livemode || s.metadata.user_id!==b.user_id || (typeof s.customer==="string"?s.customer:s.customer.id)!==customer || s.items.data.length!==1 || s.items.has_more || item.price.id!==price || item.price.livemode || item.price.currency!=="jpy" || item.price.unit_amount!==500 || item.price.recurring?.interval!=="month" || item.price.recurring.interval_count!==1 || item.quantity!==1) return new Response("Invalid subscription",{status:422});
  const end=(s as unknown as {current_period_end?:number}).current_period_end;
  if(!end || !Number.isFinite(end)) return new Response("Period unavailable",{status:503});
- // Deliberately stop before write until stale-event protection is implemented.
- return new Response("Validated; reconciliation pending",{status:503});
+ const {error:queueError}=await admin.rpc("bind_and_enqueue_test_subscription",{p_session_id:session.id,p_user_id:b.user_id,p_subscription_id:subId,p_customer_id:customer});
+ if(queueError) return new Response("Queue unavailable",{status:503});
+ return new Response("Queued",{status:200});
  }catch{return new Response("Retry later",{status:503});}
 });
