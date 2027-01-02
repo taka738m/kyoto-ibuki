@@ -10,6 +10,17 @@ Deno.serve(async req=>{
  let event:Stripe.Event;
  try{event=await stripe.webhooks.constructEventAsync(await req.text(),req.headers.get("stripe-signature")||"",signing,300,Stripe.createSubtleCryptoProvider());}catch{return new Response("Invalid signature",{status:400});}
  if(event.livemode) return new Response("Live event rejected",{status:400});
+ if(event.type==="customer.subscription.updated" || event.type==="customer.subscription.deleted") {
+  try {
+   const subscription=event.data.object;
+   if(subscription.livemode) return new Response("Live subscription rejected",{status:400});
+   const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+   const {data:binding,error}=await admin.from("test_subscription_bindings").select("subscription_id").eq("subscription_id",subscription.id).maybeSingle();
+   if(error || !binding) return new Response("Binding pending",{status:503});
+   const {error:queueError}=await admin.rpc("enqueue_test_reconciliation",{p_subscription_id:subscription.id});
+   return new Response(queueError?"Queue unavailable":"Queued",{status:queueError?503:200});
+  } catch {return new Response("Retry later",{status:503});}
+ }
  if(event.type!=="checkout.session.completed") return new Response("Not implemented",{status:503});
  try{
  const session=await stripe.checkout.sessions.retrieve(event.data.object.id);
